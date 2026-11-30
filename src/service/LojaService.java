@@ -27,6 +27,14 @@ public class LojaService {
       return false;
   }
 
+  public Produto buscarPorNome(String nome){
+      for  (Produto p : produtos){
+          if(p.getNome() == nome){
+              return p;
+          }
+      }
+      throw new IllegalArgumentException("Produto nao Encontrado: "+ nome);
+  }
 
   public Produto buscarPorCodigo(int codigo){
       for(Produto p : produtos){
