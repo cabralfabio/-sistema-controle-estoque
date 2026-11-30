@@ -7,34 +7,34 @@ public class Produto {
     private String descricao;
     private double preco;
 
-    public Produto( String nome, int codigo, int quantidade, String descricao, double preco) {
+    public Produto(String nome, int codigo, int quantidade, String descricao, double preco) {
 
 
-        if (codigo < 1 ){
+        if (codigo < 1) {
             throw new IllegalArgumentException("Codigo invalido.  ");
         }
-            this.codigo = codigo;
+        this.codigo = codigo;
 
 
         if (nome == null || nome.isBlank()) {
-           throw new IllegalArgumentException("Nome invalido.");
+            throw new IllegalArgumentException("Nome invalido.");
         }
-            this.nome = nome.trim();
+        this.nome = nome.trim();
 
-        if  (quantidade < 1) {
+        if (quantidade < 1) {
             throw new IllegalArgumentException("quantidade invalida.");
         }
-            this.quantidade = quantidade;
+        this.quantidade = quantidade;
 
         if (descricao == null || descricao.isBlank()) {
             throw new IllegalArgumentException("Descricao invalida.");
         }
-            this.descricao = descricao.trim();
+        this.descricao = descricao.trim();
 
-        if  (preco <=0) {
+        if (preco <= 0) {
             throw new IllegalArgumentException("preco invalido.");
         }
-            this.preco = preco;
+        this.preco = preco;
 
     }
 
@@ -42,26 +42,31 @@ public class Produto {
     public String getNome() {
         return nome;
     }
+
     public int getCodigo() {
         return codigo;
-     }
-    public int getQuantidade() {
-       return quantidade;
     }
+
+    public int getQuantidade() {
+        return quantidade;
+    }
+
     public String getDescricao() {
         return descricao;
     }
+
     public double getPreco() {
         return preco;
     }
 
-   public int adicionarEstoque(int valor) {
-       if (valor <= 0) {
-           throw new IllegalArgumentException("Reposicao invalida.");
-       } else{
-           this.quantidade += valor;
-       } return this.quantidade;
-   }
+    public int adicionarEstoque(int valor) {
+        if (valor <= 0) {
+            throw new IllegalArgumentException("Reposicao invalida.");
+        } else {
+            this.quantidade += valor;
+        }
+        return this.quantidade;
+    }
 
     public int baixarEstoque(int valor) {
         if (valor <= 0) {
@@ -72,9 +77,8 @@ public class Produto {
             throw new IllegalArgumentException("baixa invalida, valor maior que estoque!");
         }
 
-        if (valor > 0 && valor <= this.quantidade)
-        {
-             this.quantidade -= valor;
+        if (valor > 0 && valor <= this.quantidade) {
+            this.quantidade -= valor;
         }
         return this.quantidade;
     }
@@ -87,7 +91,7 @@ public class Produto {
 
 
     public String toString() {
-        return String.format( "Codigo: %d | Nome: %s | Quantidade: %d | Descricao: %s | Preco: %.2f", codigo, nome, quantidade, descricao, preco );
+        return String.format("Codigo: %d | Nome: %s | Quantidade: %d | Descricao: %s | Preco: %.2f", codigo, nome, quantidade, descricao, preco);
 
     }
 }

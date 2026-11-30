@@ -1,10 +1,9 @@
 package model;
-import model.Produto;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
-public class ProdutoTest {
+
+public class produtoTest {
 
     @Test
     void naoBaixarEstoqueQUandoValorMenorQueZero() {
@@ -60,7 +59,6 @@ public class ProdutoTest {
         String texto = produto.toString();
 
         assertEquals("Codigo: 7 | Nome: cadeira | Quantidade: 1 | Descricao: Muito bom | Preco: 1000.00", texto);
-
     }
 
 
