@@ -116,7 +116,27 @@ public class lojaServiceTest {
         assertEquals(5, produto1.getQuantidade());
     }
 
+    @Test
+    void venderMaissQueEstoqueDeveRetornarExecessao(){
+        LojaService lojaService = new LojaService();
+        Produto produto1 = new Produto("Monitor", 1, 5, "Monitor gamer", 1000.0);
+        lojaService.cadastrarProduto(produto1);
 
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> lojaService.vender(1,6));
+        assertEquals("baixa invalida, valor maior que estoque!",  ex.getMessage());
+    }
+
+    @Test
+    void naoDeveVenderComCodigoInexistente(){
+        LojaService lojaService = new LojaService();
+        Produto produto1 = new Produto("Monitor", 1, 5, "Monitor gamer", 1000.0);
+        Produto produto2 = new Produto("buraco", 2, 2, "buraco gamer", 1000.0);
+        lojaService.cadastrarProduto(produto1);
+        lojaService.cadastrarProduto(produto2);
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> lojaService.vender(3,1));
+        assertEquals("Produto nao Encontrado! Codigo: " + 3, ex.getMessage());
+        assertEquals(0, lojaService.listarVendas().size());
+    }
 
     @Test
     void deveRealizarVendaEAtualizarEstoqueEFaturamento() {
