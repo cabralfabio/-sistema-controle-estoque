@@ -1,13 +1,39 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+import  java.util.Scanner;
+import service.LojaService;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+public static void main(String[] args) {
+    LojaService lojaService = new LojaService();
+    Scanner sc = new Scanner(System.in);
+
+    while(true){
+        System.out.println("1 - Cadastrar produto");
+        System.out.println("2 - Listar produtos");
+        System.out.println("3 - Repor estoque");
+        System.out.println("4 - Vender");
+        System.out.println("5 - Relatorio de vendas");
+        System.out.println("6 - Sair");
+        System.out.print("Digite a opcao desejada: ");
+
+        int opcao = 0;
+        try {
+            opcao = Integer.parseInt(sc.nextLine());
+        } catch (NumberFormatException e) {
+            System.out.println("Digite apenas Numeros");
+        }
+
+        switch (opcao) {
+            case 6:
+                System.out.println("ate Logo! ");
+                return;
+                default:
+                    System.out.println("opcao invalida!");
+        }
+
+
+
     }
+
+
+
+
 }
