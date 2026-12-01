@@ -53,8 +53,7 @@ public class LojaService {
         produto.adicionarEstoque(quantidade);
     }
 
-    public List<Produto> listarProdutos() {
-        return produtos;
+    public List<Produto> listarProdutos() { return produtos;
     }
 
     public Venda vender(int codigo, int quantidade) {
