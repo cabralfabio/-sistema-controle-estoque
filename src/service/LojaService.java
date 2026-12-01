@@ -48,9 +48,11 @@ public class LojaService {
     }
 
 
-    public void reporEstoque(int codigo, int quantidade) {
+    public int reporEstoque(int codigo, int quantidade) {
         Produto produto = buscarPorCodigo(codigo);
         produto.adicionarEstoque(quantidade);
+
+        return produto.getQuantidade();
     }
 
     public List<Produto> listarProdutos() { return produtos;
@@ -67,6 +69,7 @@ public class LojaService {
     public List<Venda> listarVendas() {
         return vendas;
     }
+
 
     public double calcularFaturamento() {
         double total = 0;

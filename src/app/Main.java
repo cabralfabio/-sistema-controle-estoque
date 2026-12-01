@@ -1,6 +1,7 @@
 import java.util.Scanner;
 
 import model.Produto;
+import model.Venda;
 import service.LojaService;
 
 public static void main(String[] args) {
@@ -18,7 +19,7 @@ public static void main(String[] args) {
 
         int opcao = 0;
         try {
-            opcao = Integer.parseInt(sc.nextLine());
+            opcao = Integer.parseInt(sc.nextLine().trim());
         } catch (NumberFormatException e) {
             System.out.println("Digite apenas Numeros");
             continue;
@@ -62,6 +63,57 @@ public static void main(String[] args) {
                 }
                 break;
             }
+
+            case 3: {
+                try{
+                    System.out.println("Digite o codigo do produto: ");
+                    int codigo = Integer.parseInt(sc.nextLine().trim());
+                    System.out.println("Digite o quantidade que ira ser adicionado ao estoque: ");
+                    int quantidade = Integer.parseInt(sc.nextLine().trim());
+                    int novoEstoque = lojaService.reporEstoque(codigo, quantidade);
+                    System.out.println("Estoque adicionado com sucesso!");
+                    System.out.println( "Novo Estoque:" + novoEstoque);
+
+
+                } catch (NumberFormatException e) {
+                    System.out.println(e.getMessage());
+                } catch (IllegalArgumentException e){
+                    System.out.println(e.getMessage());
+                }
+                break;
+            }
+            case 4: {
+                try {
+                    System.out.println("Digite o codigo do produto: ");
+                    int codigo = Integer.parseInt(sc.nextLine().trim());
+                    System.out.println("Digite a quantidade de venda do produto: ");
+                    int quantidade = Integer.parseInt(sc.nextLine().trim());
+                    Venda venda = lojaService.vender(codigo, quantidade);
+                    System.out.println("Venda realizada com sucesso!");
+                    System.out.println("Nome do Produto: " + venda.getProduto().getNome() );
+                    System.out.println("Quantidade: " +  venda.getQuantidade());
+                    System.out.println("Valor Total: R$" + venda.getValorTotalVenda() );
+                }
+                catch (NumberFormatException e) {
+                    System.out.println(e.getMessage());
+                }
+                catch (IllegalArgumentException e){
+                    System.out.println(e.getMessage());
+                }
+                break;
+            }
+            case 5: {
+               double faturamento = lojaService.calcularFaturamento();
+
+               for(Venda v : lojaService.listarVendas()){
+                   System.out.println(v);
+               }
+               System.out.println("Faturamento Total Das Vendas: " + faturamento);
+
+             break;
+            }
+
+
             case 6:
                 System.out.println("Ate logo!");
                 return;
