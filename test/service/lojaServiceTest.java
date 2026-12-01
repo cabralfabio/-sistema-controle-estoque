@@ -152,4 +152,6 @@ public class lojaServiceTest {
         assertEquals(1, lojaService.listarVendas().size());
         assertEquals(3000.0, lojaService.calcularFaturamento());
     }
+
+
 }
