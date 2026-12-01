@@ -21,9 +21,36 @@ public static void main(String[] args) {
             opcao = Integer.parseInt(sc.nextLine());
         } catch (NumberFormatException e) {
             System.out.println("Digite apenas Numeros");
+            continue;
         }
 
         switch (opcao) {
+            case 1:{
+                try {
+                    System.out.println("Digite o nome do produto: ");
+                    String nome = sc.nextLine();
+                    System.out.println("Digite o codigo do produto: ");
+                    int codigo = Integer.parseInt(sc.nextLine().trim());
+                    System.out.println("Digite o quantidade do produto: ");
+                    int quantidade = Integer.parseInt(sc.nextLine().trim());
+                    System.out.println("Digite o descricao do produto: ");
+                    String descricao = sc.nextLine();
+                    System.out.println("Digite o preco do produto: ");
+                    double preco = Double.parseDouble(sc.nextLine().trim());
+
+                    Produto produto = new Produto(nome, codigo , quantidade, descricao,  preco);
+                    lojaService.cadastrarProduto(produto);
+                    System.out.println("Produto cadastrado com sucesso!");
+
+                } catch (NumberFormatException e) {
+                    System.out.println(e.getMessage());
+                }
+                catch (IllegalArgumentException e){
+                    System.out.println(e.getMessage());
+                }
+                break;
+            }
+
             case 2: {
                 List<Produto> listadeProdutos = lojaService.listarProdutos();
                 if (listadeProdutos.isEmpty()) {
