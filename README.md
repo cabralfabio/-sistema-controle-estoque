@@ -70,11 +70,11 @@ No IntelliJ, clique com o botao direito na pasta `test` e escolha Run 'All Tests
 
 ## Melhorias futuras
 
-- Corrigir o `buscarPorNome`, que compara texto com `==` em vez de `.equals()`.
-- Mensagens de erro mais amigaveis ao digitar letras onde se espera numero.
-- Padronizar `listarProdutos` e `listarVendas`.
-- Salvar os dados em arquivo, para nao perder tudo ao fechar o programa.
-- Formatar valores em reais com duas casas decimais.
+- Alerta de estoque baixo na listagem de produtos.
+- Uma função `lerInteiro` que repete a pergunta até vir um número válido, para o usuário não perder o cadastro inteiro por um erro de digitação.
+- Remover produto e cancelar venda (devolvendo o estoque).
+- Salvar os dados em arquivo, para não perder tudo ao fechar o programa.
+- Venda com vários itens (um carrinho), em vez de um produto por venda.
 
 ## Autor
 

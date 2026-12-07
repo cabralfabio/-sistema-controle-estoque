@@ -1,6 +1,5 @@
 package app;
 import java.util.Scanner;
-
 import java.util.List;
 import model.Produto;
 import model.Venda;
@@ -34,9 +33,9 @@ public class Main {
                         String nome = sc.nextLine();
                         System.out.println("Digite o codigo do produto: ");
                         int codigo = Integer.parseInt(sc.nextLine().trim());
-                        System.out.println("Digite o quantidade do produto: ");
+                        System.out.println("Digite a quantidade do produto: ");
                         int quantidade = Integer.parseInt(sc.nextLine().trim());
-                        System.out.println("Digite o descricao do produto: ");
+                        System.out.println("Digite a descricao do produto: ");
                         String descricao = sc.nextLine();
                         System.out.println("Digite o preco do produto: ");
                         double preco = Double.parseDouble(sc.nextLine().trim());
@@ -46,7 +45,7 @@ public class Main {
                         System.out.println("Produto cadastrado com sucesso!");
 
                     } catch (NumberFormatException e) {
-                        System.out.println(e.getMessage());
+                        System.out.println("Apenas Numeros");
                     } catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
                     }
@@ -77,7 +76,7 @@ public class Main {
 
 
                     } catch (NumberFormatException e) {
-                        System.out.println(e.getMessage());
+                        System.out.println("Entrada invalida: digite apenas numeros (use ponto nos decimais).");
                     } catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
                     }
@@ -93,22 +92,26 @@ public class Main {
                         System.out.println("Venda realizada com sucesso!");
                         System.out.println("Nome do Produto: " + venda.getProduto().getNome());
                         System.out.println("Quantidade: " + venda.getQuantidade());
-                        System.out.println("Valor Total: R$" + venda.getValorTotalVenda());
+                        System.out.println("Valor total: " + String.format("R$%.2f", venda.getValorTotalVenda()));
                     } catch (NumberFormatException e) {
-                        System.out.println(e.getMessage());
+                        System.out.println("Entrada invalida: digite apenas numeros (use ponto nos decimais).");
                     } catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
                     }
                     break;
                 }
                 case 5: {
+
+                    if(lojaService.listarVendas().isEmpty()){
+                        System.out.println("Nenhuma venda encontrada!");
+                    }else {
                     double faturamento = lojaService.calcularFaturamento();
 
                     for (Venda v : lojaService.listarVendas()) {
                         System.out.println(v);
                     }
-                    System.out.println("Faturamento Total Das Vendas: " + faturamento);
-
+                    System.out.println("Faturamento Total Das Vendas: " + String.format("R$%.2f", faturamento));
+                }
                     break;
                 }
 

@@ -30,8 +30,11 @@ public class LojaService {
     }
 
     public Produto buscarPorNome(String nome) {
+        if (nome == null || nome.isEmpty()) {
+            throw new IllegalArgumentException("Nome nao pode ser nulo ou vazio.");
+        }
         for (Produto p : produtos) {
-            if (p.getNome() == nome) {
+            if (p.getNome().equalsIgnoreCase(nome.trim())){
                 return p;
             }
         }
