@@ -1,6 +1,6 @@
 # Sistema de Gestao e Controle de Estoque
 
-Simula um controle de estoque basico de qualquer comercio. Feito em Java 25 LTS, funciona via console e e o meu primeiro projeto.
+Simula um controle de estoque basico de qualquer comercio. Feito em Java 27, funciona via console e e o meu primeiro projeto.
 
 ## Funcionalidades
 
@@ -15,7 +15,7 @@ Menu com 6 opcoes:
 
 ## Tecnologias
 
-- Java 25 LTS
+- Java 27
 - JUnit 5
 - IntelliJ IDEA
 
@@ -50,7 +50,7 @@ test/
 
 1. Clone o repositorio: `git clone https://github.com/cabralfabio/-sistema-controle-estoque`
 2. Abra a pasta do projeto no IntelliJ IDEA.
-3. Confira em File > Project Structure se o SDK e o Java 25.
+3. Confira em File > Project Structure se o SDK e o Java 27.
 4. Abra `src/app/Main.java`.
 5. Clique no icone verde ao lado do `main` e escolha Run.
 6. Use o menu no console digitando o numero da opcao.
