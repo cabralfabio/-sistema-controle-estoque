@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+
 public class lojaServiceTest {
 
     @Test
@@ -68,25 +69,26 @@ public class lojaServiceTest {
     }
 
     @Test
-    void deveRetornarErroAonaoAcharProduto(){
+    void deveRetornarErroAonaoAcharProduto() {
         LojaService lojaService = new LojaService();
         Produto produto1 = new Produto("Monitor", 1, 10, "Monitor gamer", 1000.0);
         IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> lojaService.buscarPorNome("mouse"));
         lojaService.cadastrarProduto(produto1);
+        ;
         assertEquals("Produto nao Encontrado: mouse", ex.getMessage());
     }
 
     @Test
-    void deveRetornarErroAoNaoencontrarProdutoPorNome(){
+    void deveRetornarErroAoNaoencontrarProdutoPorNome() {
         LojaService lojaService = new LojaService();
         Produto produto1 = new Produto("Monitor", 1, 10, "Monitor gamer", 1000.0);
         lojaService.cadastrarProduto(produto1);
         IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> lojaService.buscarPorCodigo(2));
-        assertEquals("Produto nao Encontrado! Codigo: " + 2 , ex.getMessage());
+        assertEquals("Produto nao Encontrado! Codigo: " + 2, ex.getMessage());
     }
 
     @Test
-    void deveSomarQuantidadeAoEstoqueAoReporProduto(){
+    void deveSomarQuantidadeAoEstoqueAoReporProduto() {
         LojaService lojaService = new LojaService();
         Produto produto1 = new Produto("Monitor", 1, 5, "Monitor gamer", 1000.0);
         lojaService.cadastrarProduto(produto1);
@@ -96,7 +98,7 @@ public class lojaServiceTest {
     }
 
     @Test
-    void naoDeverReporProdutoInexistente(){
+    void naoDeverReporProdutoInexistente() {
         LojaService lojaService = new LojaService();
         Produto produto1 = new Produto("Monitor", 1, 5, "Monitor gamer", 1000.0);
         lojaService.cadastrarProduto(produto1);
@@ -106,37 +108,43 @@ public class lojaServiceTest {
     }
 
     @Test
-    void reporQuantidadeInvalida(){
+    void reporQuantidadeInvalida() {
         LojaService lojaService = new LojaService();
         Produto produto1 = new Produto("Monitor", 1, 5, "Monitor gamer", 1000.0);
         lojaService.cadastrarProduto(produto1);
 
         IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> lojaService.reporEstoque(1, -1));
-        assertEquals("Reposicao invalida.",  ex.getMessage());
+        assertEquals("Reposicao invalida.", ex.getMessage());
         assertEquals(5, produto1.getQuantidade());
     }
 
     @Test
-    void venderMaissQueEstoqueDeveRetornarExecessao(){
+    void venderMaissQueEstoqueDeveRetornarExecessao() {
         LojaService lojaService = new LojaService();
         Produto produto1 = new Produto("Monitor", 1, 5, "Monitor gamer", 1000.0);
         lojaService.cadastrarProduto(produto1);
 
-        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> lojaService.vender(1,6));
-        assertEquals("baixa invalida, valor maior que estoque!",  ex.getMessage());
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> lojaService.vender(1, 6));
+        assertEquals("baixa invalida, valor maior que estoque!", ex.getMessage());
+        assertEquals(5, produto1.getQuantidade());
+        assertEquals(0, lojaService.listarVendas().size());
+
     }
 
+
+
     @Test
-    void naoDeveVenderComCodigoInexistente(){
+    void naoDeveVenderComCodigoInexistente() {
         LojaService lojaService = new LojaService();
         Produto produto1 = new Produto("Monitor", 1, 5, "Monitor gamer", 1000.0);
         Produto produto2 = new Produto("buraco", 2, 2, "buraco gamer", 1000.0);
         lojaService.cadastrarProduto(produto1);
         lojaService.cadastrarProduto(produto2);
-        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> lojaService.vender(3,1));
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> lojaService.vender(3, 1));
         assertEquals("Produto nao Encontrado! Codigo: " + 3, ex.getMessage());
         assertEquals(0, lojaService.listarVendas().size());
     }
+
 
     @Test
     void deveRealizarVendaEAtualizarEstoqueEFaturamento() {
@@ -151,7 +159,7 @@ public class lojaServiceTest {
         assertEquals(7, produto.getQuantidade());
         assertEquals(1, lojaService.listarVendas().size());
         assertEquals(3000.0, lojaService.calcularFaturamento());
+
+
     }
-
-
 }
